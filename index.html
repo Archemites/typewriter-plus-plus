@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Typewriter++</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='4' width='48' height='56' rx='10' fill='url(%23g)'/%3E%3Crect x='18' y='18' width='28' height='4' rx='2' fill='%23fff'/%3E%3Crect x='18' y='28' width='22' height='4' rx='2' fill='%23fff' opacity='.8'/%3E%3Crect x='18' y='38' width='26' height='4' rx='2' fill='%23fff' opacity='.6'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tw-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- ============ TELA INICIAL ============ -->
+  <div id="homeView" class="home" hidden>
+    <header class="home-top">
+      <div class="brand">
+        <span class="brand-logo"></span>
+        <span class="brand-name">Typewriter<b>++</b></span>
+      </div>
+      <label class="home-search">
+        <span data-icon="search" data-size="18"></span>
+        <input id="homeSearch" type="search" placeholder="Pesquisar documentos" />
+      </label>
+      <div class="home-actions">
+        <button id="homeFonts" class="btn ghost" data-icon="type">Fontes</button>
+        <button id="homeImport" class="btn ghost" data-icon="upload">Importar</button>
+        <button class="icon-btn" data-theme-toggle data-theme-icon title="Tema"></button>
+      </div>
+    </header>
+
+    <section class="home-new">
+      <div class="home-inner">
+        <div class="section-head">
+          <h2>Começar um novo documento</h2>
+          <button id="homeNew" class="btn primary" data-icon="plus">Novo documento</button>
+        </div>
+        <div id="templateRow" class="tpl-row"></div>
+      </div>
+    </section>
+
+    <section class="home-docs">
+      <div class="home-inner">
+        <div class="section-head">
+          <h2>Documentos recentes</h2>
+          <span id="docCount" class="muted"></span>
+        </div>
+        <div id="docGrid" class="doc-grid"></div>
+      </div>
+    </section>
+    <div class="drop-hint">Solte para abrir (documentos) ou instalar (fontes)</div>
+  </div>
+
+  <!-- ============ EDITOR ============ -->
+  <div id="editorView" class="app" hidden>
+    <header class="topbar">
+      <button id="homeBtn" class="logo-btn" title="Meus documentos"><span class="brand-logo"></span></button>
+      <div class="title-area">
+        <div class="title-row">
+          <input id="docTitle" class="doc-title" spellcheck="false" aria-label="Título do documento" />
+        </div>
+        <nav id="menubar" class="menubar" aria-label="Menus"></nav>
+      </div>
+      <div class="top-actions">
+        <button id="paletteBtn" class="btn ghost kbd-btn" title="Pesquisar comandos (Ctrl+Shift+P)" data-icon="search"><span>Comandos</span><kbd>Alt /</kbd></button>
+        <button class="icon-btn" data-theme-toggle data-theme-icon title="Tema claro/escuro"></button>
+        <button id="layersBtn" class="btn ghost" data-icon="layers">Camadas</button>
+        <button id="exportBtn" class="btn primary" data-icon="download">Exportar</button>
+      </div>
+    </header>
+
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Formatação"></div>
+
+    <main class="workspace">
+      <aside id="outlinePanel" class="side-panel left"></aside>
+      <div class="canvas-wrap">
+        <div id="findBar" class="find-bar"></div>
+        <div id="canvas" class="canvas" tabindex="-1">
+          <div id="zoomBox" class="zoom-box">
+            <div id="stack" class="stack tw-paper">
+              <div id="pagesBg" class="pages-bg"></div>
+              <div id="planeBehind" class="plane behind"></div>
+              <div id="editorWrap" class="editor-wrap"><div id="editor" class="tw-doc"></div></div>
+              <div id="planeFront" class="plane front"></div>
+              <div id="overlay" class="overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside id="layersPanel" class="side-panel right"></aside>
+    </main>
+
+    <footer id="statusbar" class="statusbar"></footer>
+  </div>
+
+  <!-- bibliotecas locais (exportação/importação) -->
+  <script src="vendor/html-to-image.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/docx.iife.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/turndown.js"></script>
+
+  <!-- aplicação -->
+  <script src="js/util.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/doccss.js"></script>
+  <script src="js/inter-font.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/gfonts-catalog.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/pagination.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/toolbar.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/import.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
