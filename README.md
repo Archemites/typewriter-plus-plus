@@ -4,6 +4,7 @@ Editor de documentos no estilo Google Docs, feito só com HTML, CSS e JavaScript
 
 ## Como abrir
 
+- **Online:** https://archemites.github.io/typewriter-plus-plus/
 - **Direto:** dê dois cliques em `index.html` (Chrome/Edge recomendados).
 - **Com servidor local (recomendado):** na pasta do projeto, rode um servidor estático, por exemplo:
 
